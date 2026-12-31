@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boda de Andrea y Christopher</title>
+<meta name="claude:search" content="Invitación de boda digital e interactiva para móvil. Dos palomas traen un sobre que se abre al tocar el sello y el scroll recorre el día, del amanecer a la noche estrellada, con un hilo rojo que se va tejiendo. Incluye fecha para raspar, cuenta regresiva, mapas, itinerario y confirmación por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6b1c3">
+<meta property="og:title" content="¡Nos casamos!">
+<meta property="og:description" content="Dos palomas traen una carta para ti. Ábrela.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stanleydilan.github.io/andrea-y-christopher/">
+<meta property="og:image" content="https://stanleydilan.github.io/andrea-y-christopher/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Gwendolyn:wght@700&family=Cormorant+Garamond:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/escenas.css"><link rel="stylesheet" href="css/noche.css">
+</head>
+<body class="cerrada">
+<i id="regla" aria-hidden="true"></i>
+<div id="cielo" aria-hidden="true">
+  <div class="capa" style="background:linear-gradient(#f29db8,#ffc6bd 48%,#ffead0)"></div>
+  <div class="capa" style="background:linear-gradient(#74bfe8,#b9e0f3 55%,#f4f8ec)"></div>
+  <div class="capa" style="background:linear-gradient(#ffb7a0,#ffd2a6 50%,#ffedc4)"></div>
+  <div class="capa" style="background:linear-gradient(#f28a92,#ffae8a 55%,#ffd99c)"></div>
+  <div class="capa" style="background:linear-gradient(#1a0b3b,#42195f 55%,#8a2f68)"></div>
+  <canvas id="estrellas"></canvas><div id="sol"></div>
+  <svg id="luna" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fff1d6"/><circle cx="30" cy="30" r="6" fill="#f3dcc0"/><circle cx="48" cy="46" r="9" fill="#f3dcc0"/><circle cx="50" cy="24" r="4" fill="#f3dcc0"/></svg>
+  <div id="nubes"></div>
+</div>
+<canvas id="hilo" aria-hidden="true"></canvas>
+
+<div id="puerta">
+  <svg class="esquina e1" viewBox="0 0 200 200" aria-hidden="true"></svg><svg class="esquina e2" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <p class="para">Dos palomas traen algo para <b id="para">ti</b></p>
+  <div id="sobre">
+    <i id="ancla"></i>
+    <svg class="cuerpo fondo" viewBox="0 0 340 236"><defs><clipPath id="cf"><rect width="340" height="236" rx="10"/></clipPath></defs><g clip-path="url(#cf)"><rect width="340" height="236" fill="#a81240"/><g id="forro"></g></g></svg>
+    <div id="carta" aria-hidden="true"><span><b data-novio="0"></b><em>y</em><b data-novio="1"></b></span></div>
+    <svg class="cuerpo bolsillo" viewBox="0 0 340 236"><path d="M0 10V226Q0 236 10 236H330Q340 236 340 226V10L170 140Z" fill="#fff5f1"/><path d="M3 233L148 116Q170 100 192 116L337 233Q334 236 330 236H10Q5 236 3 233Z" fill="#ffe7e4"/><path d="M3 233L148 116Q170 100 192 116L337 233" fill="none" stroke="#efb9c0" stroke-width="1.5"/></svg>
+    <div id="solapa"><svg class="cara" viewBox="0 0 340 150"><path d="M8 0H332Q342 2 334 10L188 138Q170 152 152 138L6 10Q-2 2 8 0Z" fill="#fffaf7"/><path d="M6 10L152 138Q170 152 188 138L334 10" fill="none" stroke="#f0bcc4" stroke-width="2"/></svg><svg class="cara dentro" viewBox="0 0 340 150"><path d="M8 0H332Q342 2 334 10L188 138Q170 152 152 138L6 10Q-2 2 8 0Z" fill="#fff5f1"/><path d="M26 6H314L184 122Q170 132 156 122Z" fill="#a81240"/></svg></div>
+    <button id="sello" aria-label="Romper el sello y abrir la invitación"></button>
+  </div>
+  <p class="toca">Toca el sello para abrirla</p>
+</div>
+
+<main>
+<section id="inicio" data-cielo="0">
+  <div class="fija">
+    <div id="rotulo"><p>¡Nos casamos!</p><h1 id="nombres" tabindex="-1"><span data-novio="0"></span><em>y</em><span data-novio="1"></span></h1></div>
+    <svg id="colina" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q90 20 210 70T400 40V200H0Z" fill="#c9dba0"/><path d="M0 130Q130 60 260 110T400 96V200H0Z" fill="#9cc182"/><path d="M0 168Q110 120 230 154T400 146V200H0Z" fill="#6da06c"/></svg>
+    <svg id="pareja" viewBox="0 0 270 334" role="img" aria-label="Christopher y Andrea vestidos de novios"></svg>
+    <div id="marco" aria-hidden="true"><svg id="arco" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet"></svg></div>
+    <p class="desliza">Desliza y cruza el arco<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 3V29M4 21L12 30L20 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  </div>
+</section>
+
+<section id="mensaje" data-tramo data-fijo data-cielo="0.12"><div class="fija"><i data-nudo=".035" data-v="-.03"></i><i data-nudo=".035" data-v=".3"></i><i data-nudo=".045" data-v=".6"></i>
+  <div class="lectura"><p></p><div class="figura" data-nudo="lazada"></div></div><i data-nudo=".97" data-v=".97"></i><i data-nudo=".99" data-v="1.04"></i></div></section>
+
+<section id="caminos" data-cielo="1" aria-label="Dos caminos que se encuentran">
+  <div class="fija"><div id="escena">
+    <svg class="loma l1" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 110Q60 40 130 80T270 60T400 90V200H0Z" fill="#a9d6b0"/></svg>
+    <svg class="loma l2" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 60Q90 110 190 70T400 50V200H0Z" fill="#7fbf86"/></svg>
+    <svg id="arbol" viewBox="0 0 300 360"><path d="M132 360C146 300 142 250 128 206L92 168L98 162L136 196L142 120H152L156 190L204 148L210 155L168 212C160 256 160 304 180 360Z" fill="#6b3a3a"/><path d="M156 190L204 148L210 155L168 212C160 256 160 304 180 360H164C152 300 150 250 156 190Z" fill="#4f2730"/><path d="M140 210C126 190 100 184 82 176M136 196C128 160 118 130 112 104M162 196C186 184 206 180 222 172M156 186C168 150 184 124 194 100M147 130C148 104 150 84 152 62M102 178L74 150M204 178L236 150M121 134L96 96M181 128L212 84" fill="none" stroke="#5f3335" stroke-width="7" stroke-linecap="round"/><g class="copas"></g></svg>
+    <svg class="loma l3" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 86C120 44 280 44 400 86V200H0Z" fill="#549a63"/><path d="M0 94C120 52 280 52 400 94V108C280 66 120 66 0 108Z" fill="#f2dfb4"/></svg>
+    <svg id="lazoCaja" preserveAspectRatio="none"><path id="lazo2"/><path id="lazo"/></svg>
+    <svg id="el" class="persona" viewBox="0 0 130 256"><g class="pierna2"><path d="M-10-4H11L9 84L20 90Q22 97 16 97H-9V84Z" fill="#121118"/></g><g class="pierna1"><path d="M-10-4H11L9 84L20 90Q22 97 16 97H-9V84Z" fill="#1d1c24"/></g>
+      <path d="M54 46H76V70H54Z" fill="#cf9270"/><path d="M32 82C35 66 50 62 64 62C80 62 91 67 93 82L95 158Q62 170 31 158Z" fill="#24232c"/><path d="M62 62L86 67L82 116L74 120Z" fill="#fff"/><path d="M73 66L81 67L83 104L78 113L73 104Z" fill="#7b7c88"/><path d="M60 62L78 118L68 124L48 64Z" fill="#111017"/><circle cx="60" cy="88" r="5" fill="#e8627f"/><circle cx="64" cy="92" r="3.5" fill="#fff"/><g class="cab"></g>
+      <g class="brazo"><path d="M0 2V56" stroke="#1c1b23" stroke-width="18" stroke-linecap="round"/><circle cy="67" r="7.5" fill="#e2a984"/><path d="M-8 58H8" stroke="#fff" stroke-width="4"/></g></svg>
+    <svg id="ella" class="persona" viewBox="0 0 130 256"><path class="velo" d="M52 20C16 50 8 140-22 250C10 256 48 190 64 74Z" fill="#fff" opacity=".72"/><path d="M56 48H74V72H56Z" fill="#e3a684"/><g class="falda"><path d="M50 108C40 160 20 210 4 246Q60 266 124 246C112 200 92 150 82 108Z" fill="#fffdfc"/><path d="M58 116C54 170 44 220 34 254M72 116C78 170 90 214 98 252" stroke="#f0d3da" stroke-width="3" fill="none"/><path d="M4 246Q60 266 124 246L120 234Q62 252 9 234Z" fill="#fbe3e7"/></g>
+      <path d="M50 76Q64 84 80 76L83 112H49Z" fill="#fff6f5"/><path d="M50 78C52 66 60 64 65 64C74 64 79 68 80 78Q64 86 50 78Z" fill="#f3c3a4"/><path d="M49 106H83V114H49Z" fill="#cf1745"/>
+      <g class="cab"></g>
+      <g class="brazoE"><path d="M0 2V54" stroke="#f3c3a4" stroke-width="11" stroke-linecap="round"/><g class="buque"><circle cx="-8" cy="62" r="9" fill="#e2264f"/><circle cx="8" cy="60" r="9" fill="#ff8fa6"/><circle cx="0" cy="70" r="9" fill="#fff"/><circle cx="1" cy="62" r="6" fill="#ffc2a3"/></g></g></svg>
+  </div>
+  <div class="frases"><h2 class="frase">Había <em>dos caminos</em></h2><h2 class="frase">que un <em>hilo</em> fue acercando</h2><h2 class="frase">hasta volverse <em>uno solo</em></h2></div>
+  </div>
+</section>
+
+<section id="pregunta" data-cielo="1.05" aria-label="La pedida de matrimonio en Puertecillo"><svg class="costura" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C10 40 46 38 58 58C70 22 122 22 134 54C150 34 184 36 194 58C208 18 264 20 276 56C292 36 326 38 334 60C348 40 386 42 400 62V88C380 108 340 104 326 92C300 116 250 112 236 94C212 116 160 114 146 94C122 114 76 112 62 92C40 108 12 104 0 90Z" fill="#fff"/></svg><div class="fija"></div></section>
+
+<div data-tramo>
+<section id="dia" class="seccion" data-cielo="1.2"><svg class="costura" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C10 40 46 38 58 58C70 22 122 22 134 54C150 34 184 36 194 58C208 18 264 20 276 56C292 36 326 38 334 60C348 40 386 42 400 62V88C380 108 340 104 326 92C300 116 250 112 236 94C212 116 160 114 146 94C122 114 76 112 62 92C40 108 12 104 0 90Z" fill="#fff"/></svg><i data-nudo=".5" data-v="-.2"></i><i data-nudo=".05" data-v=".1"></i><i data-nudo=".04" data-v=".24"></i>
+  <h2 class="letras">Descubre el gran día</h2><p class="r">Pasa el dedo por los tres sellos para raspar la fecha.</p>
+  <div id="raspas" class="r"></div><p id="fechaLarga" aria-live="polite"></p><button id="ver" class="plano">Ver la fecha sin raspar</button>
+  <i data-nudo=".97" data-v=".42"></i><i data-nudo=".97" data-v=".6"></i>
+  <p class="falta r">Faltan</p><div id="cuenta" class="r"></div><a class="boton agendar r">Guardar en mi calendario</a>
+  <div class="figura" data-nudo="anillos"></div>
+</section>
+
+<section id="ceremonia" class="seccion lugarSec" data-cielo="2"><i data-nudo=".96" data-v=".06"></i><i data-nudo=".97" data-v=".5"></i><i data-nudo=".97" data-v=".93"></i>
+  <svg id="capilla" viewBox="0 0 320 330" role="img" aria-label="Capilla con la puerta abriéndose"><ellipse cx="160" cy="312" rx="156" ry="16" fill="#86b06c"/>
+    <g fill="#3f7a55"><path d="M36 312C18 260 26 200 40 160C54 200 62 260 46 312Z"/><path d="M284 312C266 260 272 212 284 176C298 212 306 260 294 312Z"/></g><g fill="#2f6347"><path d="M42 312C48 260 48 200 40 160C54 200 62 260 46 312Z"/><path d="M288 312C292 260 292 212 284 176C298 212 306 260 294 312Z"/></g>
+    <path d="M70 170L160 112L250 170V312H70Z" fill="#fffaf4"/><path d="M200 138L250 170V312H200Z" fill="#f6dccd"/><path d="M58 176L160 108L262 176L254 186L160 124L66 186Z" fill="#c43b52"/>
+    <path d="M124 60H196V140L160 116L124 140Z" fill="#fffaf4"/><path d="M180 60H196V140L180 129Z" fill="#f6dccd"/><path d="M114 64L160 18L206 64Z" fill="#c43b52"/><path d="M160 18L206 64H176Z" fill="#a02840"/><path d="M160 19V0M153 7H167" stroke="#7d3b46" stroke-width="3.5"/>
+    <path d="M140 116V88Q160 64 180 88V116Z" fill="#6a2745"/><g id="campana"><path d="M160 80V86M148 108C152 104 150 90 160 86C170 90 168 104 172 108Z" fill="#ffc94d" stroke="#ffc94d"/><circle cx="160" cy="110" r="3.5" fill="#c9862b"/></g>
+    <circle cx="160" cy="166" r="17" fill="#8fc6e6"/><path d="M160 149V183M143 166H177M148 154L172 178M172 154L148 178" stroke="#fffaf4" stroke-width="2.5"/><circle cx="160" cy="166" r="17" fill="none" stroke="#e8b9a4" stroke-width="3"/>
+    <path d="M84 212Q94 196 104 212V250H84ZM216 212Q226 196 236 212V250H216Z" fill="#8fc6e6"/>
+    <path d="M124 312V232Q160 184 196 232V312Z" fill="#5a1d3a"/><g id="interior" opacity="0"><path d="M124 312V232Q160 184 196 232V312Z" fill="#ffe08a"/><path d="M146 312L154 240H166L174 312Z" fill="#e2264f"/><path d="M144 240Q160 216 176 240" fill="none" stroke="#ff8fa6" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 8"/></g>
+    <g class="hoja" fill="#a34a3c"><path d="M124 312V232Q140 210 160 208V312Z"/><circle cx="152" cy="270" r="3" fill="#ffc94d"/></g><g class="hoja" fill="#8c3a32"><path d="M196 312V232Q180 210 160 208V312Z"/><circle cx="168" cy="270" r="3" fill="#ffc94d"/></g>
+    <path d="M114 312H206L216 322H104Z" fill="#eacdbb"/></svg>
+  <div class="ficha r"><h2></h2><p class="hora"></p><p class="lugar"></p><p class="dir"></p><a class="boton mapa">Cómo llegar</a></div>
+</section>
+
+<section id="recepcion" class="seccion lugarSec" data-cielo="2.5" data-aves="5"><i data-nudo=".03" data-v=".12"></i><i data-nudo=".03" data-v=".6"></i><i data-nudo=".04" data-v=".97"></i>
+  <svg id="fiesta" viewBox="0 0 360 300" role="img" aria-label="Mesa de fiesta en el jardín, bajo guirnaldas de luces"><defs><radialGradient id="brillo"><stop stop-color="#ffe58f" stop-opacity=".95"/><stop offset="1" stop-color="#ffc25e" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="180" cy="282" rx="178" ry="17" fill="#7fa863"/><path d="M20 284C26 210 22 150 8 70H18C34 140 40 210 38 284ZM322 284C322 210 330 140 346 62H356C342 150 340 210 342 284Z" fill="#6b3a3a"/>
+    <g fill="#4f8a5b"><circle cx="12" cy="58" r="46"/><circle cx="350" cy="50" r="48"/><circle cx="48" cy="36" r="30"/><circle cx="312" cy="30" r="30"/></g><g fill="#6fa86a"><circle cx="2" cy="42" r="34"/><circle cx="340" cy="34" r="32"/><circle cx="42" cy="26" r="18"/></g>
+    <g id="luces"></g>
+    <path d="M76 214H284L298 284H62Z" fill="#fffaf6"/><path d="M76 214H284L287 228Q270 244 253 228Q236 244 219 228Q202 244 185 228Q168 244 151 228Q134 244 117 228Q100 244 73 228Z" fill="#f7a3b4"/><path d="M70 208H290V217H70Z" fill="#fff"/>
+    <g><path d="M150 208V178H210V208ZM158 178V154H202V178ZM166 154V134H194V154Z" fill="#fff"/><path d="M196 208V178H210V208ZM191 178V154H202V178ZM185 154V134H194V154Z" fill="#f8d9de"/><path d="M150 184Q157 192 165 184T180 184T195 184T210 184V178H150ZM158 159Q165 166 172 159T187 159T202 159V154H158Z" fill="#e2264f"/><path d="M180 132C164 120 172 108 180 116C188 108 196 120 180 132Z" fill="#cf1745"/></g>
+    <g fill="none" stroke="#fff" stroke-width="2.5"><path d="M104 208H118M111 208V192M250 208H264M257 208V192"/></g><path d="M104 170H118L116 188Q111 196 106 188ZM250 170H264L262 188Q257 196 252 188Z" fill="#ffd98a" stroke="#fff" stroke-width="2"/>
+    <g><path d="M128 208V194" stroke="#4f8a5b" stroke-width="3"/><circle cx="123" cy="190" r="8" fill="#ff8fa6"/><circle cx="134" cy="190" r="8" fill="#e2264f"/><circle cx="128" cy="182" r="8" fill="#ffc2a3"/><path d="M234 208V194" stroke="#4f8a5b" stroke-width="3"/><circle cx="229" cy="190" r="8" fill="#ffc2a3"/><circle cx="240" cy="190" r="8" fill="#ff8fa6"/><circle cx="234" cy="182" r="8" fill="#e2264f"/></g></svg>
+  <div class="ficha r"><h2></h2><p class="hora"></p><p class="lugar"></p><p class="dir"></p><a class="boton mapa">Cómo llegar</a></div>
+</section>
+
+<section id="itinerario" class="seccion" data-cielo="3"><i data-nudo=".07" data-v=".16"></i><h2 class="letras">Así será el día</h2><ol id="pasos"></ol></section>
+
+<div id="horizonte" data-cielo="3.1" aria-hidden="true"><i data-nudo=".3" data-v=".3"></i><i data-nudo=".7" data-v=".95"></i><svg viewBox="0 0 400 160" preserveAspectRatio="none"><path d="M0 90Q70 30 150 70T300 40T400 70V160H0Z" fill="#c4516b"/><path d="M0 120Q90 70 190 108T400 96V160H0Z" fill="#8a2f5c"/></svg></div>
+</div>
+
+<div class="oscuro">
+<section id="vestimenta" class="seccion" data-cielo="4">
+  <div id="ropa" aria-hidden="true"><svg class="cuerda" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 10Q200 62 400 10" fill="none" stroke="#ff5f83" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="prenda" viewBox="0 0 140 250"><path d="M70 26V14Q70 4 78 8" fill="none" stroke="#f3c9d0" stroke-width="3.5" stroke-linecap="round"/><path d="M70 26L40 44H100Z" fill="none" stroke="#f3c9d0" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 42Q50 62 70 66Q90 62 92 42L98 46L92 104C104 150 124 200 132 240Q70 258 8 240C16 200 36 150 48 104L42 46Z" fill="#ff7d99"/><path d="M92 104C104 150 124 200 132 240Q112 247 92 249C92 200 88 150 78 104Z" fill="#e2557a"/><path d="M47 100H93V110H47Z" fill="#ffd3dc"/></svg>
+    <svg class="prenda" viewBox="0 0 140 250"><path d="M70 26V14Q70 4 78 8" fill="none" stroke="#f3c9d0" stroke-width="3.5" stroke-linecap="round"/><path d="M48 118H92L98 244H74L70 150L66 244H42Z" fill="#7aa7d8"/><path d="M70 28L104 44Q122 50 124 76L128 132H108L104 90V140H36V90L32 132H12L16 76Q18 50 36 44Z" fill="#98c0ea"/><path d="M70 28L88 36L70 96L52 36Z" fill="#fff"/><path d="M88 36L100 46L74 110L70 96ZM52 36L40 46L66 110L70 96Z" fill="#7aa7d8"/><path d="M70 46L58 39V53ZM70 46L82 39V53Z" fill="#e2264f"/><circle cx="96" cy="70" r="5" fill="#ff8fa6"/></svg></div>
+  <h2 class="letras"></h2><p class="r"></p>
+</section>
+
+<section id="regalo" class="seccion" data-cielo="4"><h2 class="letras"></h2>
+  <button id="caja" aria-expanded="false" aria-controls="notaRegalo" aria-label="Abrir el regalo"><svg viewBox="0 0 220 220" aria-hidden="true"><path d="M30 100H190V206Q190 212 184 212H36Q30 212 30 206Z" fill="#f6eaf6"/><path d="M150 100H190V206Q190 212 184 212H150Z" fill="#dcc6e4"/><path d="M96 100H124V212H96Z" fill="#e2264f"/><g class="tapa"><path d="M20 72H200Q206 72 206 78V104H14V78Q14 72 20 72Z" fill="#fff"/><path d="M160 72H200Q206 72 206 78V104H160Z" fill="#ead8ef"/><path d="M96 72H124V104H96Z" fill="#cf1745"/><path d="M110 72C70 70 48 44 66 30C86 18 106 44 110 72C114 44 134 18 154 30C172 44 150 70 110 72Z" fill="#ff5f83"/><path d="M110 72C88 66 72 50 78 42C88 38 104 54 110 72C116 54 132 38 142 42C148 50 132 66 110 72Z" fill="#b30f38"/></g></svg></button>
+  <p id="notaRegalo"></p>
+</section>
+
+<section id="confirmar" class="seccion" data-cielo="4"><h2 class="letras">Enciende tu farolito</h2>
+  <p class="r">Confirma antes del <b id="limite"></b> y tu nombre subirá con los demás al cielo.</p>
+  <svg id="mifarol" viewBox="0 0 160 190" aria-hidden="true"><defs><linearGradient id="papel" x2="0" y2="1"><stop stop-color="#e8502f"/><stop offset=".6" stop-color="#ff9e55"/><stop offset="1" stop-color="#ffe59a"/></linearGradient><radialGradient id="aura"><stop stop-color="#ffc56b" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient></defs><circle class="aura" cx="80" cy="95" r="94" fill="url(#aura)"/><path d="M44 160C4 90 20 18 80 18C140 18 156 90 116 160Z" fill="#8f5b7d"/><path class="luz" d="M44 160C4 90 20 18 80 18C140 18 156 90 116 160Z" fill="url(#papel)"/><path d="M62 160C42 90 52 30 80 18C108 30 118 90 98 160" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><ellipse cx="80" cy="160" rx="36" ry="7" fill="#fff0bd"/><path class="llama" d="M80 164C70 154 78 146 80 138C84 146 91 154 80 164Z" fill="#ff7a2f"/><text x="80" y="100" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" fill="#4a0d2b"></text></svg>
+  <form id="form"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="50" placeholder="Escríbelo y mira el farolito">
+    <span class="et">¿Nos acompañas?</span><div class="dos"><button type="button" id="si" aria-pressed="true">Sí, ahí estaré</button><button type="button" id="no" aria-pressed="false">No podré ir</button></div>
+    <div id="cupos"><span class="et">¿Cuántos vienen, contándote?</span><div class="paso"><button type="button" id="menos" aria-label="Uno menos">−</button><output id="cuantos">1</output><button type="button" id="mas" aria-label="Uno más">+</button></div></div>
+    <label for="nota">Un mensaje para los novios (opcional)</label><textarea id="nota" name="nota" rows="3" maxlength="300"></textarea>
+    <button class="boton" type="submit">Soltar mi farolito</button></form>
+  <div id="listo" hidden><h3 tabindex="-1">Tu farolito ya va subiendo</h3><p>Falta un paso: envía tu confirmación por WhatsApp para que los novios la reciban.</p><a id="enviar" class="boton" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="corregir" class="plano">Corregir mis datos</button></div>
+</section>
+
+<section id="final" data-cielo="4"><div class="cierre"><h2 class="r">Nos vemos bajo las estrellas</h2><p class="r">Toca el cielo para encender los fuegos artificiales.</p><p class="firma r"><span data-novio="0"></span> y <span data-novio="1"></span></p><button id="otra" class="plano">Volver al amanecer</button><small id="aviso">Muestra: la fecha y los lugares son de ejemplo.</small></div>
+  <svg class="siluetas" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q90 10 200 48T400 40V120H0Z" fill="#2a0d42"/><path d="M0 90Q120 50 240 82T400 76V120H0Z" fill="#180729"/></svg></section>
+</div>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="sonido" hidden aria-pressed="true" aria-label="Silenciar música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5L19 3V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="16.5" cy="16" r="2.8" fill="currentColor"/><path class="tacha" d="M3 3L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+<script src="js/config.js"></script><script src="js/nucleo.js"></script><script src="js/flores.js"></script><script src="js/botanica.js"></script><script src="js/personajes.js"></script><script src="js/aves.js"></script><script src="js/musica.js"></script><script src="js/efectos.js"></script><script src="js/cielo.js"></script><script src="js/hilo.js"></script><script src="js/carta.js"></script><script src="js/caminata.js"></script><script src="js/pregunta.js"></script><script src="js/fecha.js"></script><script src="js/lugares.js"></script><script src="js/confirmar.js"></script><script src="js/final.js"></script><script src="js/main.js"></script>
+</body>
+</html>
